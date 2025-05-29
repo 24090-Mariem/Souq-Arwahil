@@ -1,7 +1,7 @@
 <?php
 session_start();
 require 'C:\wamp64\www\PI-master\includes\configiration.php'; // Connexion DB
-
+ 
 $errors = [];
 
 
@@ -42,14 +42,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $stmt->close();
     }
 }
+
 $email =$email ?? '';
-?>
+ ?>
 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Connexion</title>
+
      <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -69,6 +71,6 @@ $email =$email ?? '';
         <div class="link">
         <a href="register.php">Je n’ai pas un compte ? </a>
         </div>
-    </form>
+  </form>
 </body>
 </html>

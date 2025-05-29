@@ -2,8 +2,9 @@
 $host = 'localhost';
 $user = 'root';
 $password = '';
-$dbname = 'marchee_locale';     
 
+$dbname = 'marchee_locale';     
+ 
 // Connexion
 $conn = new mysqli($host, $user, $password, $dbname);
 

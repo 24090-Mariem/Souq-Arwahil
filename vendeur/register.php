@@ -1,4 +1,5 @@
 <?php
+
 require 'C:\wamp64\www\PI-master\includes\configiration.php'; // page de  la connexion au DB
 $errors = [];
 $nom = $nni = $email = $tel = ""; // Initialiser les variables pour éviter les erreurs
@@ -47,8 +48,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // Hacher le mot de passe pour la sécurité
         $motDePassHash = password_hash($motDePass, PASSWORD_DEFAULT);
+
         $fourni = 100 ;
-         // Préparer la requête SQL
+       // Préparer la requête SQL
 $sql = "INSERT INTO fournisseur (nom_fournisseur,nni_fournisseur,telephone_fournisseur, email_fournisseur, mot_passe,id_admin) VALUES (?, ?, ?, ?, ?,?)";
 $stmt = $conn->prepare($sql);
 if (!$stmt) {
@@ -80,6 +82,7 @@ $stmt->close();
 <head>
     <meta charset="UTF-8">
     <title>Formulaire Vendeur</title>
+
    <link rel="stylesheet" href="../style.css">
    
 
@@ -116,6 +119,7 @@ $stmt->close();
         <a href="login.php">J’ai déjà un compte ? </a>
         </div>
 
+ 
         
 
     </form>
