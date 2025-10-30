@@ -1,7 +1,7 @@
  
 body {
   font-family: Arial, sans-serif;
- background: linear-gradient(to right, #0404f8 49%, transparent 50%, #8DD8FF 51%);
+  background-color: #fdf7f9e9 ;
   background-size: 100% 100%;
   margin: 0;
   padding: 0;
@@ -23,7 +23,7 @@ legend {
  font-size: 1.2em;
   font-weight: 600;
   font-weight: bold;
-  color: #0404f8;
+  color: #7B3F00;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   text-align: center;
   margin-bottom: 10px;
@@ -52,12 +52,12 @@ input[type="submit"] {
 }
 input:focus {
   border-color: transparent;
-  box-shadow: 0 0 0 2px #0404f8;
+  box-shadow: 0 0 0 2px #7B3F00;
   outline: none;
 }
 
 input[type="submit"] {
-  background-color: #2e07f0;
+  background-color: #7B3F00;
   color: white;
   border: none;
   cursor: pointer;
@@ -65,11 +65,11 @@ input[type="submit"] {
 }
 
 input[type="submit"]:hover {
-  background-color: #0a2df1;
+  background-color: #7B3F00;
 }
 
 .error {
-  color: #fc6e02;
+  color: #7B3F00;
   font-size: 0.9em;
   text-align: left;
 }
@@ -81,7 +81,7 @@ input[type="submit"]:hover {
 }
 
 .link a {
-  color: #fc6e02;
+  color: #7B3F00;
   text-decoration: none;
   font-weight: bold;
 }

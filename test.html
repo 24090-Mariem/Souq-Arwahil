@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barre de Recherche</title>
+  <style>
+    .barre-recherche {
+      display: flex;
+      align-items: center;
+      background-color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      width: 600px;
+      height: 45px;
+      border: 1px solid #ccc;
+    }
+
+    .barre-recherche input[type="text"] {
+      flex: 1;
+      padding: 0 15px;
+      border: none;
+      height: 100%;
+      font-size: 16px;
+      outline: none;
+      background-color: #fff;
+    }
+
+    .barre-recherche button {
+      width: 50px;
+      height: 100%;
+      background-color: #7B3F00;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .barre-recherche button img {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Hover effect */
+    .barre-recherche button:hover {
+      background-color: #5e2e00;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="barre-recherche">
+    <input type="text" placeholder="Recherche...">
+    <button>
+      <img src="uploads/recherche_blanche.png" alt="Recherche">
+    </button>
+  </div>
+
+</body>
+</html>
