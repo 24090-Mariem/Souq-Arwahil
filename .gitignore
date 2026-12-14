@@ -1,6 +1,7 @@
 # Secrets et configuration locale
 .env
 
+
 # Dépendances Composer
 /vendor/
 
