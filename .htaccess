@@ -1,0 +1,28 @@
+# Racine du projet (ex. C:\wamp64\www\PI-master) : tout est servi depuis public/.
+# Les dossiers app/, config/, database/, storage/, bin/, tests/ et le fichier .env
+# ne sont donc jamais accessibles depuis le navigateur.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+# Un dossier physique homonyme d'une route (ex. /admin) ne doit pas déclencher de redirection "/admin/".
+DirectorySlash Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^((?!public/).*)$ public/$1 [L,NC]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    # Sans mod_rewrite, seul index.php (redirection vers public/) reste joignable.
+    <FilesMatch ".*">
+        Require all denied
+    </FilesMatch>
+    <FilesMatch "^(index\.php)?$">
+        Require all granted
+    </FilesMatch>
+</IfModule>
+
+<FilesMatch "^\.(env|git)|\.(sql|log|md|lock|json)$">
+    Require all denied
+</FilesMatch>

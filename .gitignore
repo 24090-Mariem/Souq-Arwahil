@@ -1,0 +1,29 @@
+# Secrets et configuration locale
+.env
+
+# Dépendances Composer
+/vendor/
+
+# Fichiers envoyés par les utilisateurs (sauf les images historiques et les .htaccess)
+/public/uploads/*
+!/public/uploads/.htaccess
+!/public/uploads/legacy/
+
+# Données privées et journaux
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/private/*
+!/storage/private/.htaccess
+!/storage/private/proofs/
+/storage/private/proofs/*
+!/storage/private/proofs/.gitkeep
+/storage/cache/*
+!/storage/cache/.gitkeep
+/tests/output/
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-14T16:12:36.169Z",
+        "reason": "Choix délibéré : texte courant sobre associé à Reem Kufi (titres kufiques, élément identitaire), bonne couverture des diacritiques français, auto-hébergé ; ne fait pas partie de la liste Inter/Roboto/Geist citée"
+      }
+    ]
+  }
+}

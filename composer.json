@@ -1,0 +1,29 @@
+{
+    "name": "souq-arwahil/marketplace",
+    "description": "Place de marché de l'artisanat mauritanien (PHP natif, MVC, MySQL).",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo_mysql": "*",
+        "ext-gd": "*",
+        "ext-fileinfo": "*",
+        "ext-intl": "*",
+        "ext-mbstring": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "files": [
+            "app/helpers.php"
+        ]
+    },
+    "scripts": {
+        "test:unit": "php tests/unit/run.php",
+        "test:http": "php tests/http/run.php"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
