@@ -1,0 +1,17 @@
+# Jamais dans l'image : secrets, historique git, journaux et fichiers de travail locaux.
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+.impeccable
+.claude
+Dockerfile
+.dockerignore
+tests
+storage/logs/*
+!storage/logs/.gitkeep
+storage/cache/*
+!storage/cache/.gitkeep
+storage/private/proofs/*
+!storage/private/proofs/.gitkeep

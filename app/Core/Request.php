@@ -89,13 +89,35 @@ final class Request
         return $out;
     }
 
+    /**
+     * Derrière un proxy (Render, Heroku…), l'adresse et le protocole réels du visiteur arrivent dans
+     * X-Forwarded-For / X-Forwarded-Proto. On ne les lit que si TRUST_PROXY=true : sans proxy,
+     * n'importe quel client pourrait forger ces en-têtes pour contourner la limitation de tentatives.
+     */
+    private static function trustProxy(): bool
+    {
+        return filter_var(env('TRUST_PROXY', false), FILTER_VALIDATE_BOOLEAN);
+    }
+
     public static function ip(): string
     {
-        return substr((string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'), 0, 45);
+        $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+        if (self::trustProxy() && !empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+            // Le proxy ajoute l'adresse qu'il a vue en dernier : c'est la seule qui ne vient pas du client.
+            $hops = array_map('trim', explode(',', (string) $_SERVER['HTTP_X_FORWARDED_FOR']));
+            $last = (string) end($hops);
+            if (filter_var($last, FILTER_VALIDATE_IP)) {
+                $ip = $last;
+            }
+        }
+        return substr($ip, 0, 45);
     }
 
     public static function isHttps(): bool
     {
+        if (self::trustProxy() && isset($_SERVER['HTTP_X_FORWARDED_PROTO'])) {
+            return strtolower(trim(explode(',', (string) $_SERVER['HTTP_X_FORWARDED_PROTO'])[0])) === 'https';
+        }
         return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (int) ($_SERVER['SERVER_PORT'] ?? 0) === 443;
     }
 
