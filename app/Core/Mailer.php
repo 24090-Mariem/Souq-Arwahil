@@ -36,7 +36,16 @@ final class Mailer
     private static function smtp(array $c, string $to, string $subject, string $text): void
     {
         $host = ($c['encryption'] === 'ssl' ? 'ssl://' : '') . $c['host'];
-        $fp = @stream_socket_client($host . ':' . (int) $c['port'], $errno, $errstr, 15);
+        // Le certificat du serveur est toujours vérifié. MAIL_CA_FILE indique la liste d'autorités
+        // quand PHP n'en a pas (cas fréquent sous WAMP/Windows).
+        $ssl = ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $c['host']];
+        if (!empty($c['ca_file'])) {
+            if (!is_file($c['ca_file'])) {
+                throw new RuntimeException('SMTP: fichier MAIL_CA_FILE introuvable.');
+            }
+            $ssl['cafile'] = $c['ca_file'];
+        }
+        $fp = @stream_socket_client($host . ':' . (int) $c['port'], $errno, $errstr, 15, STREAM_CLIENT_CONNECT, stream_context_create(['ssl' => $ssl]));
         if (!$fp) {
             throw new RuntimeException("Connexion SMTP impossible : $errstr");
         }

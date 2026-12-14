@@ -6,6 +6,7 @@ return [
     'username' => (string) (env('MAIL_USERNAME', '') ?? ''),
     'password' => (string) (env('MAIL_PASSWORD', '') ?? ''),
     'encryption' => (string) env('MAIL_ENCRYPTION', 'tls'),
+    'ca_file' => (string) (env('MAIL_CA_FILE', '') ?? ''),
     'from_address' => (string) env('MAIL_FROM_ADDRESS', 'no-reply@localhost'),
     'from_name' => (string) env('MAIL_FROM_NAME', 'Souq Arwahil'),
 ];
